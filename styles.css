@@ -1,0 +1,346 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.workspace-container {
+    display: flex;
+    gap: 20px;
+    height: calc(100vh - 200px);
+    min-height: 600px;
+}
+
+.blockly-workspace {
+    flex: 0 0 70%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Ensure Blockly container allows toolbox to be visible */
+#blocklyDiv {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.controls-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+    color: white;
+}
+
+.code-section, .results-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+}
+
+.code-section h3, .results-section h3 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 5px;
+}
+
+.code-preview {
+    flex: 1;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 15px;
+    border-radius: 8px;
+    overflow: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border: 2px solid #333;
+}
+
+.results-display {
+    flex: 1;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    overflow: auto;
+    border: 2px solid #dee2e6;
+    min-height: 150px;
+}
+
+.results-display .placeholder {
+    color: #6c757d;
+    font-style: italic;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.result-item {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-left: 4px solid #667eea;
+    background: white;
+}
+
+.result-item.success {
+    border-left-color: #38ef7d;
+    background: #f0fff4;
+}
+
+.result-item.error {
+    border-left-color: #f45c43;
+    background: #fff5f5;
+}
+
+.result-item.warning {
+    border-left-color: #ffc107;
+    background: #fffbf0;
+}
+
+.result-item .timestamp {
+    font-size: 0.85em;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.result-item .message {
+    font-weight: 500;
+    color: #333;
+}
+
+/* Responsive Design - Only move controls panel, keep workspace same */
+@media (max-width: 1024px) {
+    .workspace-container {
+        flex-direction: column;
+        height: calc(100vh - 200px);
+        min-height: 600px;
+    }
+
+    .blockly-workspace {
+        flex: 0 0 55%;
+        min-height: 450px;
+        width: 100%;
+        height: 55vh;
+    }
+
+    .controls-panel {
+        flex: 0 0 45%;
+        max-height: 45vh;
+        order: 2; /* Move controls below workspace */
+        overflow-y: auto;
+    }
+
+    /* Make zoom controls responsive */
+    .blocklyZoomControls {
+        transform: scale(0.85);
+        transform-origin: top right;
+    }
+
+    .blocklyZoomControls button {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 18px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    header p {
+        font-size: 0.9em;
+    }
+
+    .workspace-container {
+        flex-direction: column;
+        gap: 15px;
+        height: calc(100vh - 150px);
+        min-height: 600px;
+    }
+
+    .blockly-workspace {
+        flex: 0 0 60%;
+        min-height: 500px;
+        width: 100%;
+        height: 60vh;
+    }
+
+    .controls-panel {
+        flex: 0 0 40%;
+        max-height: 40vh;
+        order: 2; /* Move controls below workspace */
+        overflow-y: auto;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .code-section, .results-section {
+        min-height: 150px;
+    }
+
+    /* Make zoom controls smaller on mobile */
+    .blocklyZoomControls {
+        transform: scale(0.75);
+        transform-origin: top right;
+    }
+
+    .blocklyZoomControls button {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    header p {
+        font-size: 0.85em;
+    }
+
+    .blockly-workspace {
+        min-height: 450px;
+    }
+
+    .controls-panel {
+        padding: 15px;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    /* Make zoom controls even smaller on very small screens */
+    .blocklyZoomControls {
+        transform: scale(0.65);
+        transform-origin: top right;
+    }
+
+    .blocklyZoomControls button {
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* Blockly workspace customization */
+.blocklyMainBackground {
+    stroke-width: 1;
+    stroke: #ddd;
+}
+
+.blocklyToolboxDiv {
+    background: #f8f9fa;
+    border-right: 2px solid #dee2e6;
+    z-index: 1000;
+}
+
+.blocklyFlyoutBackground {
+    fill: #fff;
+    fill-opacity: 0.95;
+}
+
+/* No mobile-specific toolbox/flyout changes - keep same behavior on all screen sizes */
